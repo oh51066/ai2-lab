@@ -19,49 +19,43 @@ class Measurement
     private ?Location $location = null;
 
     #[ORM\Column(type: Types::DATE_MUTABLE)]
-    private ?\DateTime $date = null;
+    private ?\DateTimeInterface $date = null;
 
-    #[ORM\Column(type: Types::DECIMAL, precision: 3, scale: 0)]
+    #[ORM\Column(type: Types::TIME_MUTABLE)]
+    private ?\DateTimeInterface $time = null;
+
+    #[ORM\Column(type: Types::DECIMAL, precision: 5, scale: 2)]
     private ?string $celsius = null;
 
-    public function getId(): ?int
-    {
-        return $this->id;
-    }
+    #[ORM\Column(type: Types::DECIMAL, precision: 6, scale: 1)]
+    private ?string $pressure = null;
 
-    public function getLocation(): ?Location
-    {
-        return $this->location;
-    }
+    #[ORM\Column(name: 'wind_speed', type: Types::DECIMAL, precision: 6, scale: 1)]
+    private ?string $windSpeed = null;
 
-    public function setLocation(?Location $location): static
-    {
-        $this->location = $location;
+    #[ORM\Column(type: Types::DECIMAL, precision: 6, scale: 1)]
+    private ?string $precipitation = null;
 
-        return $this;
-    }
+    public function getId(): ?int { return $this->id; }
 
-    public function getDate(): ?\DateTime
-    {
-        return $this->date;
-    }
+    public function getLocation(): ?Location { return $this->location; }
+    public function setLocation(?Location $location): static { $this->location = $location; return $this; }
 
-    public function setDate(\DateTime $date): static
-    {
-        $this->date = $date;
+    public function getDate(): ?\DateTimeInterface { return $this->date; }
+    public function setDate(\DateTimeInterface $date): static { $this->date = $date; return $this; }
 
-        return $this;
-    }
+    public function getTime(): ?\DateTimeInterface { return $this->time; }
+    public function setTime(\DateTimeInterface $time): static { $this->time = $time; return $this; }
 
-    public function getCelsius(): ?string
-    {
-        return $this->celsius;
-    }
+    public function getCelsius(): ?string { return $this->celsius; }
+    public function setCelsius(string $celsius): static { $this->celsius = $celsius; return $this; }
 
-    public function setCelsius(string $celsius): static
-    {
-        $this->celsius = $celsius;
+    public function getPressure(): ?string { return $this->pressure; }
+    public function setPressure(string $pressure): static { $this->pressure = $pressure; return $this; }
 
-        return $this;
-    }
+    public function getWindSpeed(): ?string { return $this->windSpeed; }
+    public function setWindSpeed(string $windSpeed): static { $this->windSpeed = $windSpeed; return $this; }
+
+    public function getPrecipitation(): ?string { return $this->precipitation; }
+    public function setPrecipitation(string $precipitation): static { $this->precipitation = $precipitation; return $this; }
 }
