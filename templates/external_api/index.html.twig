@@ -1,34 +1,35 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Hello ExternalAPIController!{% endblock %}
-
 {% block body %}
-    {{ form_start(form) }}
-    {{ form_widget(form) }}
-    <button class="btn">Submit</button>
+    <h1>Prognoza z Open-Meteo</h1>
+
+    {{ form_start(form, {'attr': {'data-turbo': 'false'}}) }}
+        {{ form_row(form.latitude) }}
+        {{ form_row(form.longitude) }}
+        <button type="submit">Submit</button>
     {{ form_end(form) }}
 
-    {% if weather_data %}
-        <h2>Data from Open Meteo</h2>
-        <table>
-            <thead>
+    {% if error %}
+        <p style="color: red;">Błąd: {{ error }}</p>
+    {% endif %}
+
+    {% if forecast %}
+        <h2>Wyniki</h2>
+        <table border="1">
+            <tr>
+                <th>Data</th>
+                <th>Temp max</th>
+                <th>Temp min</th>
+                <th>Opady [mm]</th>
+            </tr>
+            {% for i in 0..(forecast.daily.time|length - 1) %}
                 <tr>
-                    <th>Date</th>
-                    <th>Max Temperature (°C)</th>
-                    <th>Min Temperature (°C)</th>
-                    <th>Precipitation (mm)</th>
+                    <td>{{ forecast.daily.time[i] }}</td>
+                    <td>{{ forecast.daily.temperature_2m_max[i] }}</td>
+                    <td>{{ forecast.daily.temperature_2m_min[i] }}</td>
+                    <td>{{ forecast.daily.precipitation_sum[i] }}</td>
                 </tr>
-            </thead>
-            <tbody>
-                {% for i in 0..weather_data.daily.time|length-1 %}
-                    <tr>
-                        <td> {{ weather_data.daily.time[i] }}</td>
-                        <td> {{ weather_data.daily.temperature_2m_max[i] }}</td>
-                        <td> {{ weather_data.daily.temperature_2m_min[i] }}</td>
-                        <td> {{ weather_data.daily.precipitation_sum[i] }}</td>
-                    </tr>
-                {% endfor %}
-            </tbody>
+            {% endfor %}
         </table>
     {% endif %}
 {% endblock %}
